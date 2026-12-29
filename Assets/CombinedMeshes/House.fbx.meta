@@ -1,0 +1,465 @@
+fileFormatVersion: 2
+guid: 6246e9271d1c91149b4a9280e601e4ee
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Additional_SmallProps.001
+    second: {fileID: 2100000, guid: 3fb6d5015035c494da84f27c323ea4ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BLACK.001
+    second: {fileID: 2100000, guid: b255835d9d325224daa01dc2ade01fc8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Basement_Props.001
+    second: {fileID: 2100000, guid: 0f10c612092d09e41b46a1851d23afe1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Basement_Stairs.001
+    second: {fileID: 2100000, guid: e1f12f5475e5a134981ea9bdccbf0fa0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bedroom_Closets.001
+    second: {fileID: 2100000, guid: 64ca501414f2bca4fb129bdbafc0eded, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Body_fuse.001
+    second: {fileID: 2100000, guid: 6fbee9181b78aa94bbb16eb05ddc357a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Books.001
+    second: {fileID: 2100000, guid: 877f29bee1082d642bf799d685ceb62e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BrushedAluminium.001
+    second: {fileID: 2100000, guid: f9dfaa8abeb9fb544b263a15a0eeee21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Carpet_A.001
+    second: {fileID: 2100000, guid: 3eba903806dea2547b24801459c91c07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Carpet_B.001
+    second: {fileID: 2100000, guid: 64497eee96bb97f48a6060562554ba84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Carpet_C.001
+    second: {fileID: 2100000, guid: c42634610d0d0a046a389491d0713fa0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Couch_Fabric.001
+    second: {fileID: 2100000, guid: 2dca29628a0c5cc41af333cc3af21668, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Curtains_House.001
+    second: {fileID: 2100000, guid: 1669f5ce7716a3e499b78ee5d61ad6a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Devices_On.001
+    second: {fileID: 2100000, guid: 1cdb81bf6e62fe9428d6f220d1d9d5ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DoorFrame.001
+    second: {fileID: 2100000, guid: 4a361f2dd3d0c2f4b8a1dc5a4333b60d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door_Panaled.001
+    second: {fileID: 2100000, guid: 774d7c52081b13c429ea57a1f96058d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door_White.001
+    second: {fileID: 2100000, guid: 78fa390fe5a146142be5868b3916350d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fireplace.001
+    second: {fileID: 2100000, guid: ecd7bda5c0815d74fa30c2030281b82b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor_ConcretePlates.001
+    second: {fileID: 2100000, guid: 8ac910d802a835143989b14382026db4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Floor_PorchPlanks.001
+    second: {fileID: 2100000, guid: cffd947a604ab554c9c7a48fc6e2ec05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fridge.001
+    second: {fileID: 2100000, guid: 8e2c14f66948bc143a1e9646e7980619, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fridge_Glasses.001
+    second: {fileID: 2100000, guid: 5edfb0b63036aa7469f2b22c41058f12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GarageSet.001
+    second: {fileID: 2100000, guid: 657a7b041a8692044b96e77e2823c907, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass.001
+    second: {fileID: 2100000, guid: 1ad70471f6cafa349aab2876fa8f7d69, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: House_Exterior_Equip.001
+    second: {fileID: 2100000, guid: 0cd0a183a6a795347a8960f1ba3728be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Floor_Basement.001
+    second: {fileID: 2100000, guid: 2b0022ac4f1dd1841b5540b0e87fb3ed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Floor_Carpet.001
+    second: {fileID: 2100000, guid: 1895e6a7d9110d546a3a06431786af77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Floor_Tiles.001
+    second: {fileID: 2100000, guid: 643f4b6247f7ef149ba01df55137c5fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Floor_WoodFine.001
+    second: {fileID: 2100000, guid: f74a9ff7e51b1fd4381792494f5d9632, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Roof_Plaster.001
+    second: {fileID: 2100000, guid: 995409477b5c2974c828c80477d1dcc9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Stairs.001
+    second: {fileID: 2100000, guid: 1aff3bd22fae06f4f83f3389e557edbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Wall_Basement.001
+    second: {fileID: 2100000, guid: 1781fb0cfd9602546b0e9413aba500ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Wall_Basement_B.001
+    second: {fileID: 2100000, guid: 31396f693876ba440beb3eb94a411582, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_Wallpaper_Red.001
+    second: {fileID: 2100000, guid: 6db7fe07c1b4dbc4c8ce5bf30dd7b931, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_WhitePlaster.001
+    second: {fileID: 2100000, guid: 2de52a1f8bd947942a01833ea826e39c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: In_WhitePlaster_LightBrown.001
+    second: {fileID: 2100000, guid: f78278069935bf9449d1a06a77dd1183, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kitchen_Cabinet_Marble.001
+    second: {fileID: 2100000, guid: 571ec02968909e748b5cc88f59f957bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kitchen_Cabinet_Metals.001
+    second: {fileID: 2100000, guid: 7242678d3a14a464fb23693a21f16e9e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kitchen_Cabinet_Wood.001
+    second: {fileID: 2100000, guid: d27ad9f170edce144a90a4dfee9e953b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kitchen_Props.001
+    second: {fileID: 2100000, guid: 752a7aa456a4c7345bf00eaa2cde41e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kitchen_TableChair.001
+    second: {fileID: 2100000, guid: b8150ff6da83bd84693609ebe80b1f50, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lamps_House.001
+    second: {fileID: 2100000, guid: 64b6166e2767159469f423b6887e8e6a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lit.001
+    second: {fileID: 2100000, guid: a2722226168b92041b0ed9aabf5f5caf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LivingRoom_Props.001
+    second: {fileID: 2100000, guid: b9497b4b5943755429981fca1df0d926, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material.002
+    second: {fileID: 2100000, guid: cdfcffdb85eb9964bbf80a08cace2096, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_1.001
+    second: {fileID: 2100000, guid: 15e3202d1515cb840bf1f79ab926f7a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material_2.001
+    second: {fileID: 2100000, guid: 51e0d683d6c8dd54d8a414fde5d2cf9d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metal.001
+    second: {fileID: 2100000, guid: c4bd273f65e03ec4bb3c2cba5869e5e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mirror.001
+    second: {fileID: 2100000, guid: d6ed8e66dfdbd1249b2731e1029b273f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paintings_House.001
+    second: {fileID: 2100000, guid: 0e062cc9daaed0843891c1cf8df83a91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Paintings_interior.001
+    second: {fileID: 2100000, guid: 9979e7301d289ec459c2e711257a7cb6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plants_InteriorHouse.001
+    second: {fileID: 2100000, guid: 752ad0a3b9fd9fd4a9b6ccbca1d84d77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Roof_HouseRoof.001
+    second: {fileID: 2100000, guid: 67458cceb73438448a750eeca033ac9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Roof_UnderPlanks.001
+    second: {fileID: 2100000, guid: b99d979afa217d547a89d333b515a08e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sofa_House.001
+    second: {fileID: 2100000, guid: af96cfa18048e9f419e482b65f043776, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Toilet_ExtraProps.001
+    second: {fileID: 2100000, guid: 8ba78e292b9c8e34490a7bf6e88813b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Toilet_House.001
+    second: {fileID: 2100000, guid: 1fabee2142143124daa8ffe55118bf30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall_ConcreteWhite_Dirty.001
+    second: {fileID: 2100000, guid: 10da9cfb56f233e428390de335a9a989, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall_HouseWoodPlank.001
+    second: {fileID: 2100000, guid: 7429b6a13e6d7844ea819aee6d7639dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall_HouseWoodPlank_White.001
+    second: {fileID: 2100000, guid: 5406d2cb3e8420140a7f4c8bf0745e74, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WhiteWood_Tiled.001
+    second: {fileID: 2100000, guid: 0b4bade689d44b147980598fa9fbd8a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aiStandardSurface1.001
+    second: {fileID: 2100000, guid: 6649b01088233ba4783a37a0892bd46c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aiStandardSurface1_1.001
+    second: {fileID: 2100000, guid: 2813cd5d0728c4b40919d57386233395, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aiStandardSurface1_2.001
+    second: {fileID: 2100000, guid: 3c4ce209329efdb40aa6195b7ef5d78b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: grid_level.001
+    second: {fileID: 2100000, guid: 66b97edeb9adee04cb2961c206f4a72f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lambert3.001
+    second: {fileID: 2100000, guid: 353371807fcaeb74090dad3668b9d9ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: level.001
+    second: {fileID: 2100000, guid: 73baf2288b13c8547992768132b02cf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: line.001
+    second: {fileID: 2100000, guid: cbb728d7373373448aa35134a78c0cea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_.001
+    second: {fileID: 2100000, guid: 9435bff9e1e10104b9adada1719aacce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_Pin.001
+    second: {fileID: 2100000, guid: 45f04fb8f4cabfb45862e01e2982bb36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: plastic.001
+    second: {fileID: 2100000, guid: 6018a080421a86c4e957a25b33515102, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 1
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 1
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 2
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

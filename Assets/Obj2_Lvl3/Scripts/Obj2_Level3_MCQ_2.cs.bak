@@ -1,0 +1,423 @@
+using DG.Tweening;
+using Suburb;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Playables;
+using UnityEngine.UI;
+using UnityEngine.Video;
+
+
+namespace DesignPatterns.State
+{
+    public class Obj2_Level3_MCQ_1 : IState
+    {
+        private Obj2_Level3_PlayerController player;
+        public SimplePlayerController simplePlayerController;
+        MonoBehaviour mono;
+        private Camera fpsCamera;
+        AudioLibrary audioLibrary_S3;
+        public AudioClip QuestionVO;
+
+        public Button NoMistake_Btn;
+        public Button Submit_Btn;
+        public Button Next_Btn;
+        public Button Retry_Btn;
+
+        private GameObject MCQsParent;
+
+        private GameObject MCQ_Result;
+
+        private TextMeshProUGUI resultText;
+
+        private GameObject resultCorrectHeader;
+        private GameObject resultWrongHeader;
+
+        public GameObject mcqOptionsParent;
+        public Toggle mcqOptionA_Btn;
+        public Toggle mcqOptionB_Btn;
+        public Toggle mcqOptionC_Btn;
+        public Toggle mcqOptionD_Btn;
+
+        public GameObject QuestionPanel;
+        public GameObject QuestionText;
+
+        // pass in any parameters you need in the constructors
+        public Obj2_Level3_MCQ_1(Obj2_Level3_PlayerController player)
+        {
+            this.player = player;
+        }
+
+        public void Enter()
+        {
+            // code that runs when we first enter the state
+            Debug.Log("Entering Obj2_Level3_MCQ_1");
+            simplePlayerController = UnityEngine.Object.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include);
+            mono = UnityEngine.Object.FindFirstObjectByType<Obj2_Level3_PlayerController>(FindObjectsInactive.Include);
+            audioLibrary_S3 = UnityEngine.Object.FindFirstObjectByType<AudioLibrary>();
+
+            FindCustom findCustom = new FindCustom();
+
+            MCQsParent = findCustom.findFirstGameObjectFromActiveScene("MCQ_Canvas");
+
+            MCQ_Result = MCQsParent.transform.Find("MCQ_Result").gameObject;
+
+            mcqOptionsParent = MCQsParent.transform.Find("MCQ_1").gameObject;
+            mcqOptionA_Btn = mcqOptionsParent.transform.Find("Option_A").Find("Toggle").gameObject.GetComponent<Toggle>();
+            mcqOptionB_Btn = mcqOptionsParent.transform.Find("Option_B").Find("Toggle").gameObject.GetComponent<Toggle>();
+            mcqOptionC_Btn = mcqOptionsParent.transform.Find("Option_C").Find("Toggle").gameObject.GetComponent<Toggle>();
+            mcqOptionD_Btn = mcqOptionsParent.transform.Find("Option_D").Find("Toggle").gameObject.GetComponent<Toggle>();
+            
+            NoMistake_Btn = mcqOptionsParent.transform.Find("NoMistake_Btn").GetComponent<Button>();
+            Submit_Btn = mcqOptionsParent.transform.Find("Submit_Btn").GetComponent<Button>();
+
+            Retry_Btn = findCustom.findFirstGameObjectFromActiveScene("MCQ_Retry_Btn").GetComponent<Button>();
+            Next_Btn = findCustom.findFirstGameObjectFromActiveScene("MCQ_Next_Btn").GetComponent<Button>();
+
+            resultText = findCustom.findFirstGameObjectFromActiveScene("MCQ_Result_Text").GetComponent<TextMeshProUGUI>();
+
+            resultWrongHeader = findCustom.findFirstGameObjectFromActiveScene("MCQ_Result_WrongHeader");
+            resultCorrectHeader = findCustom.findFirstGameObjectFromActiveScene("MCQ_Result_CorrectHeader");
+
+
+            mcqOptionA_Btn.isOn = false;
+            mcqOptionB_Btn.isOn = false;
+            mcqOptionC_Btn.isOn = false;
+            mcqOptionD_Btn.isOn = false;
+
+            MCQsParent.SetActive(true);
+            mcqOptionsParent.SetActive(true);
+
+
+            mono.StartCoroutine(stateProcess());
+
+
+            GameObject.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include).enabled = false;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            simplePlayerController.AndroidArrowObj.SetActive(false);
+           Debug.Log("Android Controls Off!");
+#endif
+
+        }
+
+
+        IEnumerator stateProcess()
+        {
+            Animator animator = mcqOptionsParent.GetComponent<Animator>();
+
+            disableRadioButtonsInteraction();
+            resetRadioButtons();
+
+            MCQsParent.SetActive(true);
+            mcqOptionsParent.SetActive(true);
+
+            AudioClip audioClip = null;
+            float waitAnimationTime = 0f;
+            float waitTime = 0f;
+
+            animator.SetTrigger("In");
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "MCQ_1_In")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+
+
+            audioClip = null;
+            waitTime = 0f;
+            if (CommonScript.Languagesstr == "english")
+            {
+                foreach (AudioClip c in player.VoiceOverClips)
+                {
+                    if (c.name == "Scenarios_MCQ_1")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                yield return new WaitForSeconds(waitTime);
+            }
+            else if (CommonScript.Languagesstr == "Hindi")
+            {
+                audioClip = null;
+                waitTime = 0f;
+                foreach (AudioClip c in player.HindiVoiceOverClips)
+                {
+                    if (c.name == "Scenarios_MCQ_1_Hindi")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                //subtitles.showSubtitle("अब देखते हैं कि टेढ़ी ब्लेड वाले पंखे को कैसे ठीक करें।", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+
+
+            Submit_Btn.onClick.RemoveAllListeners();
+            NoMistake_Btn.onClick.RemoveAllListeners();
+
+            mcqOptionA_Btn.onValueChanged.RemoveAllListeners();
+            mcqOptionB_Btn.onValueChanged.RemoveAllListeners();
+            mcqOptionC_Btn.onValueChanged.RemoveAllListeners();
+            mcqOptionD_Btn.onValueChanged.RemoveAllListeners();
+
+            mcqOptionA_Btn.onValueChanged.AddListener((value) => { playButtonClickSound(); });
+            mcqOptionB_Btn.onValueChanged.AddListener((value) => { playButtonClickSound(); });
+            mcqOptionC_Btn.onValueChanged.AddListener((value) => { playButtonClickSound(); });
+            mcqOptionD_Btn.onValueChanged.AddListener((value) => { playButtonClickSound(); });
+
+            Submit_Btn.onClick.AddListener(() => { playButtonClickSound();});
+            Submit_Btn.onClick.AddListener(() => { submit(); });
+            NoMistake_Btn.onClick.AddListener(() => { playButtonClickSound(); });
+            NoMistake_Btn.onClick.AddListener(() => { noMistake(); });
+
+            Next_Btn.onClick.AddListener(() => { playButtonClickSound();});
+            Next_Btn.onClick.AddListener(() => { mono.StartCoroutine(nextQuestion()); });
+            Retry_Btn.onClick.AddListener(() => { playButtonClickSound(); });
+            Retry_Btn.onClick.AddListener(() => { mono.StartCoroutine(retryQuestion()); });
+
+            enableRadioButtonsInteraction();
+
+            //Exit();
+        }
+
+        private IEnumerator nextQuestion()
+        {
+            Animator animator = MCQ_Result.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetTrigger("Out");
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "MCQ_Result_In")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+
+            MCQ_Result.SetActive(false);
+
+
+
+
+
+        }
+
+        private IEnumerator retryQuestion()
+        {
+            Animator animator = MCQ_Result.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetTrigger("Out");
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "MCQ_Result_In")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+
+            MCQ_Result.SetActive(false);
+
+            Enter();
+
+        }
+
+        private void submit()
+        {
+            wrongAnswer();
+        }
+
+        private void noMistake()
+        {
+            correctAnswer();
+        }
+
+        private IEnumerator transitionToResultPage()
+        {
+            Animator animator = mcqOptionsParent.GetComponent<Animator>();
+
+            
+
+            float waitAnimationTime = 0f;
+
+            animator.SetTrigger("Out");
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "MCQ_1_In")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+
+
+            mcqOptionsParent.SetActive(false);
+            MCQ_Result.SetActive(true);
+
+            animator = MCQ_Result.GetComponent<Animator>();
+            animator.SetTrigger("In");
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "MCQ_Result_In")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+
+
+        }
+
+        private void correctAnswer()
+        {
+            resultCorrectHeader.SetActive(true);
+            resultWrongHeader.SetActive(false);
+
+            resultText.text = "You correctly identified that there were no safety mistakes!";
+
+            mono.StartCoroutine(transitionToResultPage());
+        }
+
+        private void wrongAnswer()
+        {
+            resultCorrectHeader.SetActive(false);
+            resultWrongHeader.SetActive(true);
+
+            resultText.text = "There were no safety mistakes!";
+
+            mono.StartCoroutine(transitionToResultPage());
+        }
+
+        public void gotoNextScenario()
+        {
+
+            audioLibrary_S3.stops3AudioClip();
+
+            // storing answer for first scenario
+
+            player.Scenario_2_Answer_MCQOptionA = false;
+            player.Scenario_2_Answer_MCQOptionB = false;
+            player.Scenario_2_Answer_MCQOptionC = false;
+            player.Scenario_2_Answer_MCQOptionD = false;
+
+            player.playerStateMachine.TransitionTo(player.playerStateMachine.scenario3FeedbackState);
+        }
+
+        public void enableRadioButtonsInteraction()
+        {
+            mcqOptionA_Btn.interactable = true;
+            mcqOptionB_Btn.interactable = true;
+            mcqOptionC_Btn.interactable = true;
+            mcqOptionD_Btn.interactable = true;
+        }
+
+        public void disableRadioButtonsInteraction()
+        {
+            mcqOptionA_Btn.interactable = false;
+            mcqOptionB_Btn.interactable = false;
+            mcqOptionC_Btn.interactable = false;
+            mcqOptionD_Btn.interactable = false;
+        }
+
+        public void resetRadioButtons()
+        {
+            mcqOptionA_Btn.isOn = false;
+            mcqOptionB_Btn.isOn = false;
+            mcqOptionC_Btn.isOn = false;
+            mcqOptionD_Btn.isOn = false;
+        }
+
+        // per-frame logic, include condition to transition to a new state
+        public void Update()
+        {
+
+           if (mcqOptionA_Btn.isOn || mcqOptionB_Btn.isOn || mcqOptionC_Btn.isOn || mcqOptionD_Btn.isOn)
+            {
+
+                if (Submit_Btn.interactable == false)
+                {
+                    Submit_Btn.interactable = true;
+                }
+                if(NoMistake_Btn.interactable == true)
+                {
+                    NoMistake_Btn.interactable = false;
+                }
+                
+            }
+            else
+            {
+                if (Submit_Btn.interactable == true)
+                {
+                    Submit_Btn.interactable = false;
+                }
+                if (NoMistake_Btn.interactable == false)
+                {
+                    NoMistake_Btn.interactable = true;
+                }
+
+            }
+
+        }
+
+        public void Exit()
+        {
+            // code that runs when we exit the state
+            Debug.Log("Exiting Obj2_Level3_MCQ_1");
+
+            //player.playerStateMachine.Initialize(player.playerStateMachine.scenario2Phase2State);
+
+        }
+
+        public void playButtonClickSound()
+        {
+            mono.StartCoroutine(playButtonClickSoundAsync());
+        }
+
+        IEnumerator playButtonClickSoundAsync()
+        {
+            if (player.ButtonClickSound != null)
+            {
+                player.soundEffectAudioSource.PlayOneShot(player.ButtonClickSound);
+                yield return new WaitForSeconds(player.ButtonClickSound.length);
+            }
+            else
+            {
+                Debug.LogWarning("Button Click Sound is not assigned in the player controller.");
+            }
+        }
+
+        private GameObject FindFirstGameObject(string name)
+        {
+            Transform[] transforms = GameObject.FindObjectsOfType<Transform>(true);
+
+            foreach (Transform t in transforms)
+            {
+                if (t.name == name)
+                {
+                    return t.gameObject;
+                }
+            }
+
+            return null;
+        }
+    }
+}

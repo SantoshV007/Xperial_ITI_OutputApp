@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Custom_SDF_CornerGlow_Unlit
+  m_Shader: {fileID: 4800000, guid: e4de0db87f77db44e9fc834b661e27cd, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Animate: 0.589
+    - _FaceVignette: 0.311
+    - _Intensity: 0.83
+    - _Power: 2.83
+    - _PulseDepth: 0.464
+    - _PulseSpeed: 2
+    - _Radius: 0
+    - _Softness: 0.594
+    m_Colors:
+    - _BaseColor: {r: 0.30037382, g: 0.42987382, b: 0.509434, a: 1}
+    - _GlowColor: {r: 0.33333337, g: 0.7214235, b: 1, a: 1}
+    - _HalfExtents: {r: 0.5, g: 0.5, b: 0.5, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -1,0 +1,378 @@
+using DG.Tweening;
+using Suburb;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Playables;
+using UnityEngine.UI;
+using UnityEngine.Video;
+
+
+namespace DesignPatterns.State
+{
+    public class Obj2_Level3_Scenario2_IntroPreviewAnimation : IState
+    {
+        private Obj2_Level3_PlayerController player;
+        public GameObject Intro_UIScreen;
+        public GameObject IntroVideo;
+        public SimplePlayerController simplePlayerController;
+        //public AudioSource audioSource;
+        public GameObject Intro_BtnClick;
+        MonoBehaviour mono;
+        private VideoPlayer videoPlayer;
+        public GameObject TransitionAnimation;
+        public GameObject Intro_Transations;
+        //Leve1TemplateData TemplateData;
+        private Camera fpsCamera;
+        AudioLibrary audioLibrary_S3;
+        public AudioClip IntroproblemstatementVO;
+
+        public Button PlayButton;
+        public Button NextButton;
+        public Button AllClearButton;
+        public Button FanPreviewButton;
+        public Button BackButton;
+        public Button SubmitButton;
+
+        public GameObject mcqOptionsParent;
+        public Button mcqOptionA_Button;
+        public Button mcqOptionB_Button;
+        public Button mcqOptionC_Button;
+        public Button mcqOptionD_Button;
+        public Button mcqOptionE_Button;
+        public Button mcqOptionF_Button;
+        public GameObject UI_Options_Visible_Position;
+        public GameObject UI_Options_Hide_Position;
+
+        public GameObject EdgeUI_BG;
+        public GameObject RightSideUI_BG;
+        public GameObject UI_BG_Visible_Position;
+        public GameObject UI_BG_Hide_Position;
+
+        public GameObject QuestionPanel;
+        public GameObject QuestionText;
+
+        public GameObject RadioButtonsParent;
+
+        // pass in any parameters you need in the constructors
+        public Obj2_Level3_Scenario2_IntroPreviewAnimation(Obj2_Level3_PlayerController player)
+        {
+            this.player = player;
+        }
+
+        public void Enter()
+        {
+            // code that runs when we first enter the state
+            Debug.Log("Entering Obj2_Level3_Scenario2_IntroPreviewAnimation");
+            simplePlayerController = UnityEngine.Object.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include);
+            mono = UnityEngine.Object.FindFirstObjectByType<Obj2_Level3_PlayerController>(FindObjectsInactive.Include);
+            audioLibrary_S3 = UnityEngine.Object.FindFirstObjectByType<AudioLibrary>();
+
+            FindCustom findCustom = new FindCustom();
+
+            PlayButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioPlayButton").GetComponent<Button>();
+            NextButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioNextButton").GetComponent<Button>();
+            AllClearButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioAllClearButton").GetComponent<Button>();
+            FanPreviewButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioPreviewButton").GetComponent<Button>();
+            BackButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioBackButton").GetComponent<Button>();
+            SubmitButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioSubmitButton").GetComponent<Button>();
+
+            mcqOptionsParent = findCustom.findFirstGameObjectFromActiveScene("UI_MCQOptions_Canvas");
+            mcqOptionA_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_A_Button").GetComponent<Button>();
+            mcqOptionB_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_B_Button").GetComponent<Button>();
+            mcqOptionC_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_C_Button").GetComponent<Button>();
+            mcqOptionD_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_D_Button").GetComponent<Button>();
+            mcqOptionE_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_E_Button").GetComponent<Button>();
+            mcqOptionF_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_F_Button").GetComponent<Button>();
+
+            UI_Options_Visible_Position = findCustom.findFirstGameObjectFromActiveScene("MCQ_Visible_Point");
+            UI_Options_Hide_Position = findCustom.findFirstGameObjectFromActiveScene("MCQ_Hide_Point");
+
+            UI_BG_Visible_Position = findCustom.findFirstGameObjectFromActiveScene("UI_Visible_Point");
+            UI_BG_Hide_Position = findCustom.findFirstGameObjectFromActiveScene("UI_Hide_Point");
+
+            EdgeUI_BG = findCustom.findFirstGameObjectFromActiveScene("Edge_UI_BG");
+            RightSideUI_BG = findCustom.findFirstGameObjectFromActiveScene("RightSide_UI_BG");
+
+            QuestionPanel = findCustom.findFirstGameObjectFromActiveScene("ScenarioQuestion_UI");
+            QuestionText = findCustom.findFirstGameObjectFromActiveScene("ScenarioQuestion_Text (TMP)");
+
+            EdgeUI_BG.SetActive(true);
+            RightSideUI_BG.SetActive(false);
+            EdgeUI_BG.transform.parent.DOMove(UI_BG_Visible_Position.transform.position, 0f);
+
+            mcqOptionsParent.SetActive(false);
+
+            PlayButton.gameObject.transform.parent.gameObject.SetActive(false);
+            NextButton.gameObject.transform.parent.gameObject.SetActive(false);
+            AllClearButton.gameObject.transform.parent.gameObject.SetActive(false);
+            FanPreviewButton.gameObject.transform.parent.gameObject.SetActive(false);
+            BackButton.gameObject.transform.parent.gameObject.SetActive(false);
+            SubmitButton.gameObject.transform.parent.gameObject.SetActive(false);
+
+            RadioButtonsParent = findCustom.findFirstGameObjectFromActiveScene("Radio Button Canvas");
+            RadioButtonsParent.SetActive(false);
+
+
+            mono.StartCoroutine(stateProcess());
+
+
+            GameObject.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include).enabled = false;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            simplePlayerController.AndroidArrowObj.SetActive(false);
+           Debug.Log("Android Controls Off!");
+#endif
+
+        }
+
+        IEnumerator RevealText(TextMeshProUGUI text, float totalRevealDuration, string originalText)
+        {
+            text.text = "";
+
+            String[] originalString = originalText.Split(" ");
+            float revealTimerPerCharacter = totalRevealDuration / originalString.Length;
+            var numCharsRevealed = 0;
+            while (numCharsRevealed < originalString.Length)
+            {
+                text.text += " " + originalString[numCharsRevealed]/*originalString.Substring(0, numCharsRevealed)*/;
+                ++numCharsRevealed;
+                yield return new WaitForSeconds(revealTimerPerCharacter);
+            }
+            
+        }
+
+        IEnumerator stateProcess()
+        {
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            QuestionText.GetComponent<TextMeshProUGUI>().text = "You can choose more than one option. If everything looks fine, click on \"All Clear\".";
+
+            AudioClip audioClip = null;
+            float waitAnimationTime = 0f;
+            float waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanPreviewCameraPosition", true);
+            
+            foreach(AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if(clip.name == "Obj2_Lvl3_FanPreviewCameraPosition")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanPreviewCameraPosition", false);
+
+
+            PlayButton.onClick.RemoveAllListeners();
+            PlayButton.onClick.AddListener(() =>
+            {
+                playButtonClickSound();
+                mono.StartCoroutine(startFanPreviewAnimation());
+            });
+
+            PlayButton.gameObject.transform.parent.gameObject.SetActive(true);
+
+            //Exit();
+        }
+
+        IEnumerator startFanPreviewAnimation()
+        {
+            AudioClip audioClip = null;
+            float waitTime = 0f;
+            foreach (AudioClip c in player.VoiceOverClips)
+            {
+                if (c.name == "Scenario_Question_Fan_Animation_VO")
+                {
+                    audioClip = c;
+                }
+            }
+            waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+
+
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            PlayButton.gameObject.transform.parent.gameObject.SetActive(false);
+
+            EdgeUI_BG.transform.parent.DOMove(UI_BG_Hide_Position.transform.position, 0.5f);
+            yield return new WaitForSeconds(0.5f);
+                        
+
+            audioClip = null;
+            float waitAnimationTime = 0f;
+            waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanP1toPreview", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanP1toPreview")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanP1toPreview", false);
+
+
+            EdgeUI_BG.SetActive(false);
+            RightSideUI_BG.SetActive(false);
+
+
+            audioClip = null;
+            waitAnimationTime = 0f;
+            waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanPreview", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanPreview")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanPreview", false);
+
+
+
+
+            audioClip = null;
+            waitAnimationTime = 0f;
+            waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanPreviewToP1", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanPreviewToP1")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanPreviewToP1", false);
+
+
+            NextButton.gameObject.transform.parent.gameObject.SetActive(false);
+            AllClearButton.gameObject.transform.parent.gameObject.SetActive(true);
+            FanPreviewButton.gameObject.transform.parent.gameObject.SetActive(true);
+
+            EdgeUI_BG.SetActive(true);
+            RightSideUI_BG.SetActive(false);
+            EdgeUI_BG.transform.parent.DOMove(UI_BG_Visible_Position.transform.position, 0.5f);
+            yield return new WaitForSeconds(0.5f);
+
+            
+
+            Exit();
+        }
+
+        private IEnumerator playVOinSeries()
+        {
+            Subtitles subtitles = UnityEngine.Object.FindFirstObjectByType<Subtitles>();
+            AudioClip audioClip = null;
+            float waitTime = 0f;
+            foreach (AudioClip c in player.VoiceOverClips)
+            {
+                if (c.name == "Line5a_Obj2_Storyboard")
+                {
+                    audioClip = c;
+                }
+            }
+            waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+            subtitles.showSubtitle("In the last module, we observed the following issues while doing visual inspection.", waitTime);
+            yield return new WaitForSeconds(waitTime);
+
+            waitTime = 0f;
+            foreach (AudioClip c in player.VoiceOverClips)
+            {
+                if (c.name == "Line5b_Obj2_Storyboard")
+                {
+                    audioClip = c;
+                }
+            }
+            waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+            subtitles.showSubtitle("Burn - This could be seen as discoloration, melted component or scorch marks.", waitTime);
+            yield return new WaitForSeconds(waitTime);
+
+            waitTime = 0f;
+            foreach (AudioClip c in player.VoiceOverClips)
+            {
+                if (c.name == "Line5c_Obj2_Storyboard")
+                {
+                    audioClip = c;
+                }
+            }
+            waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+            subtitles.showSubtitle("Crack - This is identified by visible fractures or splits on the fan blades or housing.", waitTime);
+            yield return new WaitForSeconds(waitTime);
+
+            waitTime = 0f;
+            foreach (AudioClip c in player.VoiceOverClips)
+            {
+                if (c.name == "Line5d_Obj2_Storyboard")
+                {
+                    audioClip = c;
+                }
+            }
+            waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+            subtitles.showSubtitle("Bend - Visibly deformation of the fan blade or structure.", waitTime);
+            yield return new WaitForSeconds(waitTime);
+
+
+        }
+
+        // per-frame logic, include condition to transition to a new state
+        public void Update()
+        {
+            
+
+        }
+
+        public void Exit()
+        {
+            // code that runs when we exit the state
+            Debug.Log("Exiting Obj2_Level3_Scenario2_IntroPreviewAnimation");
+
+            player.playerStateMachine.Initialize(player.playerStateMachine.scenario2Phase1State);
+
+        }
+
+        public void playButtonClickSound()
+        {
+            if (player.ButtonClickSound != null)
+            {
+                player.soundEffectAudioSource.PlayOneShot(player.ButtonClickSound);
+            }
+            else
+            {
+                Debug.LogWarning("Button Click Sound is not assigned in the player controller.");
+            }
+        }
+
+        private GameObject FindFirstGameObject(string name)
+        {
+            Transform[] transforms = GameObject.FindObjectsOfType<Transform>(true);
+
+            foreach (Transform t in transforms)
+            {
+                if (t.name == name)
+                {
+                    return t.gameObject;
+                }
+            }
+
+            return null;
+        }
+    }
+}

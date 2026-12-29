@@ -1,0 +1,657 @@
+using DG.Tweening;
+using Suburb;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Playables;
+using UnityEngine.UI;
+using UnityEngine.Video;
+
+
+namespace DesignPatterns.State
+{
+    public class Obj2_Level3_Scenario_2_Feedback : IState
+    {
+        private Obj2_Level3_PlayerController player;
+        public GameObject Intro_UIScreen;
+        public GameObject IntroVideo;
+        public SimplePlayerController simplePlayerController;
+        //public AudioSource audioSource;
+        public GameObject Intro_BtnClick;
+        MonoBehaviour mono;
+        private VideoPlayer videoPlayer;
+        public GameObject TransitionAnimation;
+        public GameObject Intro_Transations;
+        //Leve1TemplateData TemplateData;
+        private Camera fpsCamera;
+        AudioLibrary audioLibrary_S3;
+        public AudioClip IntroproblemstatementVO;
+
+        public Button PlayButton;
+        public Button NextButton;
+        public Button AllClearButton;
+        public Button FanPreviewButton;
+        public Button BackButton;
+        public Button SubmitButton;
+
+        public GameObject mcqOptionsParent;
+        public Button mcqOptionA_Button;
+        public Button mcqOptionB_Button;
+        public Button mcqOptionC_Button;
+        public Button mcqOptionD_Button;
+        public Button mcqOptionE_Button;
+        public Button mcqOptionF_Button;
+        public GameObject UI_Options_Visible_Position;
+        public GameObject UI_Options_Hide_Position;
+
+        public GameObject EdgeUI_BG;
+        public GameObject RightSideUI_BG;
+        public GameObject UI_BG_Visible_Position;
+        public GameObject UI_BG_Hide_Position;
+
+        public GameObject QuestionPanel;
+        public GameObject QuestionText;
+
+        public GameObject RadioButtonsParent;
+        public Toggle RadioButton1;
+        public Toggle RadioButton2;
+        public Toggle RadioButton3;
+        public Toggle RadioButton4;
+        public Toggle RadioButton5;
+        public Toggle RadioButton6;
+
+        public GameObject TransitionImage;
+        public GameObject TransitionFullCoverPoint;
+        public GameObject TransitionFullUncoverPoint;
+
+        public GameObject ResultPage;
+        public GameObject Scenario_1_ResultText;
+        public GameObject Scenario_2_ResultText;
+
+        public GameObject Feedback_UI;
+        public GameObject Feedback_1;
+        public GameObject Feedback_2;
+        public GameObject Feedback_3;
+        public GameObject Feedback_4;
+        public GameObject Feedback_5;
+        public GameObject Feedback_6;
+        public GameObject Feedback_7;
+        public GameObject Feedback_8;
+        public GameObject Feedback_9;
+        public GameObject Feedback_10;
+        public Button FeedbackClose_Button;
+
+        public GameObject Scenario_1_fan;
+        public GameObject Scenario_2_fan;
+
+
+        // pass in any parameters you need in the constructors
+        public Obj2_Level3_Scenario_2_Feedback(Obj2_Level3_PlayerController player)
+        {
+            this.player = player;
+        }
+
+        public void Enter()
+        {
+            // code that runs when we first enter the state
+            Debug.Log("Entering Obj2_Level3_Scenario_2_Feedback");
+            simplePlayerController = UnityEngine.Object.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include);
+            mono = UnityEngine.Object.FindFirstObjectByType<Obj2_Level3_PlayerController>(FindObjectsInactive.Include);
+            audioLibrary_S3 = UnityEngine.Object.FindFirstObjectByType<AudioLibrary>();
+
+            FindCustom findCustom = new FindCustom();
+
+            PlayButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioPlayButton").GetComponent<Button>();
+            NextButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioNextButton").GetComponent<Button>();
+            AllClearButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioAllClearButton").GetComponent<Button>();
+            FanPreviewButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioPreviewButton").GetComponent<Button>();
+            BackButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioBackButton").GetComponent<Button>();
+            SubmitButton = findCustom.findFirstGameObjectFromActiveScene("ScenarioSubmitButton").GetComponent<Button>();
+
+            mcqOptionsParent = findCustom.findFirstGameObjectFromActiveScene("UI_MCQOptions_Canvas");
+            mcqOptionA_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_A_Button").GetComponent<Button>();
+            mcqOptionB_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_B_Button").GetComponent<Button>();
+            mcqOptionC_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_C_Button").GetComponent<Button>();
+            mcqOptionD_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_D_Button").GetComponent<Button>();
+            mcqOptionE_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_E_Button").GetComponent<Button>();
+            mcqOptionF_Button = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_MCQ_F_Button").GetComponent<Button>();
+
+            UI_Options_Visible_Position = findCustom.findFirstGameObjectFromActiveScene("MCQ_Visible_Point");
+            UI_Options_Hide_Position = findCustom.findFirstGameObjectFromActiveScene("MCQ_Hide_Point");
+
+            UI_BG_Visible_Position = findCustom.findFirstGameObjectFromActiveScene("UI_Visible_Point");
+            UI_BG_Hide_Position = findCustom.findFirstGameObjectFromActiveScene("UI_Hide_Point");
+
+            EdgeUI_BG = findCustom.findFirstGameObjectFromActiveScene("Edge_UI_BG");
+            RightSideUI_BG = findCustom.findFirstGameObjectFromActiveScene("RightSide_UI_BG");
+
+            QuestionPanel = findCustom.findFirstGameObjectFromActiveScene("ScenarioQuestion_UI");
+            QuestionText = findCustom.findFirstGameObjectFromActiveScene("ScenarioQuestion_Text (TMP)");
+
+            //EdgeUI_BG.SetActive(true);
+            //RightSideUI_BG.SetActive(false);
+            EdgeUI_BG.transform.parent.DOMove(UI_BG_Visible_Position.transform.position, 0f);
+
+            //mcqOptionsParent.SetActive(false);
+
+            //PlayButton.gameObject.transform.parent.gameObject.SetActive(false);
+            //NextButton.gameObject.transform.parent.gameObject.SetActive(true);
+            //AllClearButton.gameObject.transform.parent.gameObject.SetActive(true);
+            //FanPreviewButton.gameObject.transform.parent.gameObject.SetActive(true);
+            //BackButton.gameObject.transform.parent.gameObject.SetActive(false);
+            //SubmitButton.gameObject.transform.parent.gameObject.SetActive(false);
+
+            RadioButtonsParent = findCustom.findFirstGameObjectFromActiveScene("Radio Button Canvas");
+            RadioButton1 = findCustom.findFirstGameObjectFromActiveScene("Radio Button 1").GetComponent<Toggle>();
+            RadioButton2 = findCustom.findFirstGameObjectFromActiveScene("Radio Button 2").GetComponent<Toggle>();
+            RadioButton3 = findCustom.findFirstGameObjectFromActiveScene("Radio Button 3").GetComponent<Toggle>();
+            RadioButton4 = findCustom.findFirstGameObjectFromActiveScene("Radio Button 4").GetComponent<Toggle>();
+            RadioButton5 = findCustom.findFirstGameObjectFromActiveScene("Radio Button 5").GetComponent<Toggle>();
+            RadioButton6 = findCustom.findFirstGameObjectFromActiveScene("Radio Button 6").GetComponent<Toggle>();
+
+            //RadioButtonsParent.SetActive(true);
+
+
+            TransitionImage = findCustom.findFirstGameObjectFromActiveScene("TransitionScreen");
+            TransitionFullCoverPoint = findCustom.findFirstGameObjectFromActiveScene("TransitionScreenFullCover_Point");
+            TransitionFullUncoverPoint = findCustom.findFirstGameObjectFromActiveScene("TransitionScreenFullUncover_Point");
+
+            ResultPage = findCustom.findFirstGameObjectFromActiveScene("Result_UI");
+            Scenario_1_ResultText = findCustom.findFirstGameObjectFromActiveScene("Scenario_1_Result_Text");
+            Scenario_2_ResultText = findCustom.findFirstGameObjectFromActiveScene("Scenario_2_Result_Text");
+
+            Scenario_1_fan = findCustom.findFirstGameObjectFromActiveScene("Fan Normal");
+            Scenario_2_fan = findCustom.findFirstGameObjectFromActiveScene("Fan Bent Crack");
+
+            Feedback_UI = findCustom.findFirstGameObjectFromActiveScene("Feedback_UI");
+            Feedback_1 = findCustom.findFirstGameObjectFromActiveScene("Feedback_1");
+            Feedback_2 = findCustom.findFirstGameObjectFromActiveScene("Feedback_2");
+            Feedback_3 = findCustom.findFirstGameObjectFromActiveScene("Feedback_3");
+            Feedback_4 = findCustom.findFirstGameObjectFromActiveScene("Feedback_4");
+            Feedback_5 = findCustom.findFirstGameObjectFromActiveScene("Feedback_5");
+            Feedback_6 = findCustom.findFirstGameObjectFromActiveScene("Feedback_6");
+            Feedback_7 = findCustom.findFirstGameObjectFromActiveScene("Feedback_7");
+            Feedback_8 = findCustom.findFirstGameObjectFromActiveScene("Feedback_8");
+            Feedback_9 = findCustom.findFirstGameObjectFromActiveScene("Feedback_9");
+            Feedback_10 = findCustom.findFirstGameObjectFromActiveScene("Feedback_10");
+            FeedbackClose_Button = findCustom.findFirstGameObjectFromActiveScene("Feedback_Close_Button").GetComponent<Button>();
+
+            mono.StartCoroutine(stateProcess());
+
+
+            GameObject.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include).enabled = false;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            simplePlayerController.AndroidArrowObj.SetActive(false);
+           Debug.Log("Android Controls Off!");
+#endif
+
+        }
+
+        IEnumerator RevealText(TextMeshProUGUI text, float totalRevealDuration, string originalText)
+        {
+            text.text = "";
+
+            String[] originalString = originalText.Split(" ");
+            float revealTimerPerCharacter = totalRevealDuration / originalString.Length;
+            var numCharsRevealed = 0;
+            while (numCharsRevealed < originalString.Length)
+            {
+                text.text += " " + originalString[numCharsRevealed]/*originalString.Substring(0, numCharsRevealed)*/;
+                ++numCharsRevealed;
+                yield return new WaitForSeconds(revealTimerPerCharacter);
+            }
+            
+        }
+
+        IEnumerator stateProcess()
+        {
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+
+            AudioClip audioClip = null;
+            float waitAnimationTime = 0f;
+            float waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanPreviewCameraPosition", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanPreviewCameraPosition")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanPreviewCameraPosition", false);
+
+
+            enableFeedbackPage();
+
+            yield return new WaitForSeconds(0.1f);
+
+            mcqOptionsParent.SetActive(true);
+            mcqOptionsParent.transform.DOMove(UI_Options_Hide_Position.transform.position, 0f);
+            yield return new WaitForSeconds(0.1f);
+            mcqOptionsParent.SetActive(false);
+
+            //EdgeUI_BG.transform.parent.DOMove(UI_BG_Hide_Position.transform.position, 0.5f);
+            //yield return new WaitForSeconds(0.5f);
+
+            EdgeUI_BG.SetActive(true);
+            RightSideUI_BG.SetActive(false);
+            FanPreviewButton.gameObject.transform.parent.gameObject.SetActive(true);
+            NextButton.gameObject.transform.parent.gameObject.SetActive(true);
+            AllClearButton.gameObject.transform.parent.gameObject.SetActive(true);
+            QuestionText.GetComponent<TextMeshProUGUI>().text = "You can choose more than one option. If everything looks fine, click on \"All Clear\".";
+            SubmitButton.gameObject.transform.parent.gameObject.SetActive(false);
+            BackButton.gameObject.transform.parent.gameObject.SetActive(false);
+            mcqOptionsParent.SetActive(false);
+
+            //mono.StartCoroutine(cameraP2toP1());
+            
+
+            resetRadioButtons();
+            resetMCQOptions();
+
+            RadioButtonsParent.SetActive(false);
+
+            Scenario_1_fan.SetActive(false);
+            Scenario_2_fan.SetActive(true);
+            //yield return new WaitForSeconds(0.5f);
+
+
+            yield return null;
+        }
+
+        public void enableFeedbackPage()
+        {
+            Feedback_UI.SetActive(true);
+            Feedback_1.SetActive(false);
+            Feedback_2.SetActive(false);
+            Feedback_3.SetActive(false);
+            Feedback_4.SetActive(false);
+            Feedback_5.SetActive(false);
+            Feedback_6.SetActive(false);
+            Feedback_7.SetActive(false);
+            Feedback_8.SetActive(false);
+            Feedback_9.SetActive(false);
+            Feedback_10.SetActive(false);
+
+            if (player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == true &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == true &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == true &&
+                player.Scenario_2_Answer_MCQOptionB == false &&
+                player.Scenario_2_Answer_MCQOptionC == false &&
+                player.Scenario_2_Answer_MCQOptionD == false &&
+                player.Scenario_2_Answer_MCQOptionE == true &&
+                player.Scenario_2_Answer_MCQOptionF == false)
+            {
+                Feedback_3.SetActive(true);
+            }
+            else if(player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == false &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == false &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == false &&
+                player.Scenario_2_Answer_MCQOptionB == false &&
+                player.Scenario_2_Answer_MCQOptionC == false &&
+                player.Scenario_2_Answer_MCQOptionD == false &&
+                player.Scenario_2_Answer_MCQOptionE == false &&
+                player.Scenario_2_Answer_MCQOptionF == false)
+            {
+                Feedback_4.SetActive(true);
+            }
+            else if (player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == true &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == true &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == true &&
+                player.Scenario_2_Answer_MCQOptionE == false)
+            {
+                Feedback_5.SetActive(true);
+            }
+            else if (player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == true &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == true &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == false &&
+                player.Scenario_2_Answer_MCQOptionE == true)
+            {
+                Feedback_6.SetActive(true);
+            }
+            else if (player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == false &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == true &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == true &&
+                player.Scenario_2_Answer_MCQOptionB == false &&
+                player.Scenario_2_Answer_MCQOptionC == false &&
+                player.Scenario_2_Answer_MCQOptionD == false &&
+                player.Scenario_2_Answer_MCQOptionE == true &&
+                player.Scenario_2_Answer_MCQOptionF == false)
+            {
+                Feedback_7.SetActive(true);
+            }
+            else if (player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == true &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == false &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == true &&
+                player.Scenario_2_Answer_MCQOptionB == false &&
+                player.Scenario_2_Answer_MCQOptionC == false &&
+                player.Scenario_2_Answer_MCQOptionD == false &&
+                player.Scenario_2_Answer_MCQOptionE == true &&
+                player.Scenario_2_Answer_MCQOptionF == false)
+            {
+                Feedback_8.SetActive(true);
+            }
+            else if ((player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == true &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == false &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == true &&
+                player.Scenario_2_Answer_MCQOptionB == false &&
+                player.Scenario_2_Answer_MCQOptionC == false &&
+                player.Scenario_2_Answer_MCQOptionD == false &&
+                player.Scenario_2_Answer_MCQOptionE == false &&
+                player.Scenario_2_Answer_MCQOptionF == false) ||
+                (player.Scenario_2_Answer_RadioButton1 == false &&
+                player.Scenario_2_Answer_RadioButton2 == false &&
+                player.Scenario_2_Answer_RadioButton3 == false &&
+                player.Scenario_2_Answer_RadioButton4 == true &&
+                player.Scenario_2_Answer_RadioButton5 == false &&
+                player.Scenario_2_Answer_RadioButton6 == false &&
+                player.Scenario_2_Answer_MCQOptionA == false &&
+                player.Scenario_2_Answer_MCQOptionB == false &&
+                player.Scenario_2_Answer_MCQOptionC == false &&
+                player.Scenario_2_Answer_MCQOptionD == false &&
+                player.Scenario_2_Answer_MCQOptionE == true &&
+                player.Scenario_2_Answer_MCQOptionF == false))
+            {
+                Feedback_9.SetActive(true);
+            }
+            else
+            {
+                Feedback_10.SetActive(true);
+            }
+
+
+            FeedbackClose_Button.onClick.RemoveAllListeners();
+            //FeedbackClose_Button.gameObject.SetActive(true);
+            FeedbackClose_Button.gameObject.SetActive(false);
+
+            FeedbackClose_Button.onClick.AddListener(() =>
+            {
+                playButtonClickSound();
+                disableFeedbackPage();
+                Exit();
+            });
+        }
+
+        public void disableFeedbackPage()
+        {
+            Feedback_UI.SetActive(false);
+            Feedback_1.SetActive(false);
+            Feedback_2.SetActive(false);
+            Feedback_3.SetActive(false);
+            Feedback_4.SetActive(false);
+            Feedback_5.SetActive(false);
+            Feedback_6.SetActive(false);
+            Feedback_7.SetActive(false);
+            Feedback_8.SetActive(false);
+            Feedback_9.SetActive(false);
+            Feedback_10.SetActive(false);
+        }
+
+        public void resetMCQOptions()
+        {
+
+            mcqOptionA_Button.gameObject.transform.DOScale(new Vector3(1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+            mcqOptionA_Button.gameObject.GetComponent<Image>().DOColor(new Color(1f, 1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+
+            mcqOptionB_Button.gameObject.transform.DOScale(new Vector3(1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+            mcqOptionB_Button.gameObject.GetComponent<Image>().DOColor(new Color(1f, 1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+
+            mcqOptionC_Button.gameObject.transform.DOScale(new Vector3(1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+            mcqOptionC_Button.gameObject.GetComponent<Image>().DOColor(new Color(1f, 1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+
+            mcqOptionD_Button.gameObject.transform.DOScale(new Vector3(1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+            mcqOptionD_Button.gameObject.GetComponent<Image>().DOColor(new Color(1f, 1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+
+            mcqOptionE_Button.gameObject.transform.DOScale(new Vector3(1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+            mcqOptionE_Button.gameObject.GetComponent<Image>().DOColor(new Color(1f, 1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+
+            mcqOptionF_Button.gameObject.transform.DOScale(new Vector3(1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+            mcqOptionF_Button.gameObject.GetComponent<Image>().DOColor(new Color(1f, 1f, 1f, 1f), 0.2f).SetEase(Ease.InOutBounce);
+        }
+
+        public IEnumerator cameraP2toP1()
+        {
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+
+            AudioClip audioClip = null;
+            float waitAnimationTime = 0f;
+            float waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanP2toP1", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanP2toP1")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanP2toP1", false);
+        }
+
+        IEnumerator startFanPreviewAnimation()
+        {
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            disableRadioButtonsInteraction();
+            RadioButtonsParent.SetActive(false);
+
+            FanPreviewButton.gameObject.transform.parent.gameObject.transform.DOScale(new Vector3(0, 0, 0), 0.5f).SetEase(Ease.InOutBounce);
+            yield return new WaitForSeconds(0.5f);
+            FanPreviewButton.gameObject.transform.parent.gameObject.SetActive(false);
+
+            EdgeUI_BG.transform.parent.DOMove(UI_BG_Hide_Position.transform.position, 0.5f);
+            yield return new WaitForSeconds(0.5f);
+                        
+
+            AudioClip audioClip = null;
+            float waitAnimationTime = 0f;
+            float waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanP1toPreview", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanP1toPreview")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanP1toPreview", false);
+
+
+            EdgeUI_BG.SetActive(false);
+            RightSideUI_BG.SetActive(false);
+
+
+            audioClip = null;
+            waitAnimationTime = 0f;
+            waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanPreview", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanPreview")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanPreview", false);
+
+
+
+
+            audioClip = null;
+            waitAnimationTime = 0f;
+            waitTime = 0f;
+
+            animator.SetBool("Obj2_Lvl3_FanPreviewToP1", true);
+
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Lvl3_FanPreviewToP1")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Lvl3_FanPreviewToP1", false);
+
+            EdgeUI_BG.SetActive(true);
+            RightSideUI_BG.SetActive(false);
+            EdgeUI_BG.transform.parent.DOMove(UI_BG_Visible_Position.transform.position, 0.5f);
+            yield return new WaitForSeconds(0.5f);
+            
+            RadioButtonsParent.SetActive(true);
+
+
+            FanPreviewButton.onClick.RemoveAllListeners();
+            
+            FanPreviewButton.gameObject.transform.parent.gameObject.SetActive(true);
+            FanPreviewButton.gameObject.transform.parent.gameObject.transform.DOScale(new Vector3(1, 1, 1), 0.5f).SetEase(Ease.InOutBounce);
+            yield return new WaitForSeconds(0.5f);
+
+            FanPreviewButton.onClick.AddListener(() =>
+            {
+                mono.StartCoroutine(startFanPreviewAnimation());
+            });
+
+
+            RadioButtonsParent.SetActive(true);
+            enableRadioButtonsInteraction();
+        }
+
+        public void gotoNextScenario()
+        {
+            //player.playerStateMachine.TransitionTo(player.playerStateMachine.introductionState);
+        }
+
+        public void enableRadioButtonsInteraction()
+        {
+            RadioButton1.interactable = true;
+            RadioButton2.interactable = true;
+            RadioButton3.interactable = true;
+            RadioButton4.interactable = true;
+            RadioButton5.interactable = true;
+            RadioButton6.interactable = true;
+        }
+
+        public void disableRadioButtonsInteraction()
+        {
+            RadioButton1.interactable = false;
+            RadioButton2.interactable = false;
+            RadioButton3.interactable = false;
+            RadioButton4.interactable = false;
+            RadioButton5.interactable = false;
+            RadioButton6.interactable = false;
+        }
+
+        public void resetRadioButtons()
+        {
+            RadioButton1.isOn = false;
+            RadioButton2.isOn = false;
+            RadioButton3.isOn = false;
+            RadioButton4.isOn = false;
+            RadioButton5.isOn = false;
+            RadioButton6.isOn = false;
+        }
+
+        // per-frame logic, include condition to transition to a new state
+        public void Update()
+        {
+
+            if (RadioButton1.isOn || RadioButton2.isOn || RadioButton3.isOn || RadioButton4.isOn ||
+               RadioButton5.isOn || RadioButton6.isOn)
+            {
+                NextButton.gameObject.transform.parent.gameObject.SetActive(true);
+            }
+            else
+            {
+                NextButton.gameObject.transform.parent.gameObject.SetActive(false);
+            }
+
+        }
+
+        public void Exit()
+        {
+            // code that runs when we exit the state
+            Debug.Log("Exiting Obj2_Level3_Scenario_2_Feedback");
+
+            player.playerStateMachine.Initialize(player.playerStateMachine.scenario2PreviewAnimationState);
+
+        }
+
+        public void playButtonClickSound()
+        {
+            if (player.ButtonClickSound != null)
+            {
+                player.soundEffectAudioSource.PlayOneShot(player.ButtonClickSound);
+            }
+            else
+            {
+                Debug.LogWarning("Button Click Sound is not assigned in the player controller.");
+            }
+        }
+
+        private GameObject FindFirstGameObject(string name)
+        {
+            Transform[] transforms = GameObject.FindObjectsOfType<Transform>(true);
+
+            foreach (Transform t in transforms)
+            {
+                if (t.name == name)
+                {
+                    return t.gameObject;
+                }
+            }
+
+            return null;
+        }
+    }
+}

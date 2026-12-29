@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Custom_SoftBackdrop_Interior_Corners
+  m_Shader: {fileID: 4800000, guid: f20e8055d49fc10449d3f7cdffb6c9e2, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _CornerFalloff: 0.238
+    - _CornerInvert: 0
+    - _CornerRadius: 0.027
+    - _CornerStrength: 0.63
+    - _DebugSolid: 0
+    - _EdgeFalloff: 0.47
+    - _FlipY: 0
+    - _FloorGlow: 0
+    - _FloorHeightBlend: 0.001
+    - _FloorPosition: 0.162
+    - _Power: 1.49
+    - _Radius: 2
+    - _SpecularBoost: 2.96
+    - _VignetteStrength: 1.99
+    m_Colors:
+    - _Center: {r: 0.5, g: 0.55, b: 0, a: 0}
+    - _Color: {r: 0.7216981, g: 0.8929608, b: 1, a: 1}
+    - _CornerColor: {r: 0.03, g: 0.06999998, b: 0.09999997, a: 1}
+    - _DebugColor: {r: 1, g: 0, b: 1, a: 1}
+    - _VignetteColor: {r: 0.46991813, g: 0.5429302, b: 0.6037736, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

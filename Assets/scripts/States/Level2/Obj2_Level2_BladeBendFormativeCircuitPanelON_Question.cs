@@ -1,0 +1,622 @@
+using Suburb;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Playables;
+using UnityEngine.UI;
+using UnityEngine.Video;
+
+
+namespace DesignPatterns.State
+{
+    public class Obj2_Level2_BladeBendFormativeCircuitPanelON_Question : IState
+    {
+        private Obj2_Level2_PlayerController player;
+        public GameObject Intro_UIScreen;
+        public GameObject IntroVideo;
+        public SimplePlayerController simplePlayerController;
+        //public AudioSource audioSource;
+        public GameObject Intro_BtnClick;
+        MonoBehaviour mono;
+        private VideoPlayer videoPlayer;
+        public GameObject TransitionAnimation;
+        public GameObject Intro_Transations;
+        //Leve1TemplateData TemplateData;
+        private Camera fpsCamera;
+        AudioLibrary audioLibrary_S3;
+        public AudioClip IntroproblemstatementVO;
+
+        public Button navigationButton;
+        public Button closeCBButton;
+        public Button openButton;
+       
+        public GameObject ArrowsFanToCB;
+        public GameObject ArrowsCBToFan;
+
+       
+        public float waitVOtimer = 0f;
+        public float waitVOtimerTarget = 30f;
+        public bool waitVObool = false;
+        public int waitVONumber = 1;
+
+        // pass in any parameters you need in the constructors
+        public Obj2_Level2_BladeBendFormativeCircuitPanelON_Question(Obj2_Level2_PlayerController player)
+        {
+            this.player = player;
+        }
+
+        public void Enter()
+        {
+            FindCustom findCustom = new FindCustom();
+
+            navigationButton = findCustom.findFirstGameObjectFromActiveScene("NavigateButton").GetComponent<Button>();
+           
+            closeCBButton = findCustom.findFirstGameObjectFromActiveScene("CloseCBButton").GetComponent<Button>();
+            openButton = findCustom.findFirstGameObjectFromActiveScene("OpenButton BladeBendFix").GetComponent<Button>();
+          
+            ArrowsFanToCB = findCustom.findFirstGameObjectFromActiveScene("Arrows Fan To Circuit Breaker");
+            ArrowsCBToFan = findCustom.findFirstGameObjectFromActiveScene("Arrows Entrance to Fan");
+            ArrowsFanToCB.SetActive(true);
+            ArrowsCBToFan.SetActive(false);
+
+          
+            fpsCamera = FindFirstGameObject("FPS Camera").gameObject.GetComponent<Camera>();
+            //TemplateData = Resources.Load<Leve1TemplateData>("Data/Levl1TemplateData");
+            //QualitySettings.SetQualityLevel(2, false);
+            // code that runs when we first enter the state
+            Debug.Log("Entering Obj2_Level1_BladeBendFormativeCircuitPanelON_Question");
+            simplePlayerController = UnityEngine.Object.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include);
+            mono = UnityEngine.Object.FindFirstObjectByType<Obj2_Level1_PlayerController>(FindObjectsInactive.Include);
+            audioLibrary_S3 = UnityEngine.Object.FindFirstObjectByType<AudioLibrary>();
+            mono.StartCoroutine(stateProcess());
+        }
+
+
+
+        IEnumerator stateProcess()
+        {
+            mono.StartCoroutine(playAnimation());
+            yield return new WaitForSeconds(1);
+        }
+
+      
+
+        IEnumerator playAnimation()
+        {
+            //Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            //float waitAnimationTime = 0f;
+
+            //animator.SetBool("Obj2_Level1_BentBladeFormativeUIEnable", true);
+            //foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            //{
+            //    if (clip.name == "Obj2_Level1_BentBladeFormativeUIEnable")
+            //    {
+            //        waitAnimationTime = clip.length;
+            //    }
+            //}
+            //yield return new WaitForSeconds(waitAnimationTime);
+            //animator.SetBool("Obj2_Level1_BentBladeFormativeUIEnable", false);
+
+
+
+            navigationButton.onClick.RemoveAllListeners();
+            navigationButton.onClick.AddListener(navigate);
+
+            waitVOStart();
+            waitVONumber = 1;
+
+            yield return null;
+
+        }
+
+     
+
+        // per-frame logic, include condition to transition to a new state
+        public void Update()
+        {
+
+            RaycastHit hit;
+
+            if (Physics.Raycast(fpsCamera.transform.position, fpsCamera.transform.TransformDirection(Vector3.down), out hit, 2.3f))
+            {
+
+                if (hit.collider.gameObject.name == "FootPrint1 Circuit Breaker Location")
+                {
+
+                    hit.collider.gameObject.SetActive(false);
+                    ShowCircuitBreaker();
+
+                }
+
+            }
+
+            if (waitVObool == true)
+            {
+                waitVOtimer += Time.deltaTime;
+
+                if (waitVOtimer > waitVOtimerTarget)
+                {
+                    waitVOtimer = 0f;
+                    playWaitVO();
+                }
+            }
+
+        }
+
+
+        public void playWaitVO()
+        {
+            switch (waitVONumber)
+            {
+                case 1:
+                    playNavigateWaitVO();
+                    break;
+                case 2:
+                    mono.StartCoroutine(playOpenCBVO());
+                    break;
+                case 3:
+                    mono.StartCoroutine(playFlipCBVO());
+                    break;
+                case 4:
+                    mono.StartCoroutine(playNavigateButtonCBVO());
+                    break;
+                case 5:
+                    mono.StartCoroutine(playCloseCBVO());
+                    break;
+
+            }
+        }
+
+        IEnumerator playOpenCBVO()
+        {
+            waitVOStop();
+
+            Subtitles subtitles = UnityEngine.Object.FindFirstObjectByType<Subtitles>();
+            AudioClip audioClip = null;
+            float waitTime = 0f;
+            if (CommonScript.Languagesstr == "english")
+            {
+                foreach (AudioClip c in player.VoiceOverClips)
+                {
+                    if (c.name == "Line26_OpenCBWait_1a_Obj2_Storyboard")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("Click open to open the panel.", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+            else if (CommonScript.Languagesstr == "Hindi")
+            {
+                audioClip = null;
+                waitTime = 0f;
+                foreach (AudioClip c in player.HindiVoiceOverClips)
+                {
+                    if (c.name == "Click open to open the panel.")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("पैनल खोलने के लिए \"ओपन\" पर क्लिक करें।", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+
+            waitVOStart();
+
+        }
+
+        IEnumerator playFlipCBVO()
+        {
+            waitVOStop();
+
+            Subtitles subtitles = UnityEngine.Object.FindFirstObjectByType<Subtitles>();
+            AudioClip audioClip = null;
+            float waitTime = 0f;
+            if (CommonScript.Languagesstr == "english")
+            {
+                foreach (AudioClip c in player.VoiceOverClips)
+                {
+                    if (c.name == "Line26_FlipOnCBWait_1a_Obj2_Storyboard")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("Flip this breaker to connect the power supply.", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+            else if (CommonScript.Languagesstr == "Hindi")
+            {
+                audioClip = null;
+                waitTime = 0f;
+                foreach (AudioClip c in player.HindiVoiceOverClips)
+                {
+                    if (c.name == "Flip this breaker to connect the power supply.")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("पावर सप्लाई जोड़ने के लिए इस ब्रेकर को फ्लिप करें।", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+            waitVOStart();
+
+        }
+
+        IEnumerator playCloseCBVO()
+        {
+            waitVOStop();
+
+            Subtitles subtitles = UnityEngine.Object.FindFirstObjectByType<Subtitles>();
+            AudioClip audioClip = null;
+            float waitTime = 0f;
+            if (CommonScript.Languagesstr == "english")
+            {
+                foreach (AudioClip c in player.VoiceOverClips)
+                {
+                    if (c.name == "Line26_CloseCBWait_1a_Obj2_Storyboard")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("Click close to close the panel.", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+            else if (CommonScript.Languagesstr == "Hindi")
+            {
+                audioClip = null;
+                waitTime = 0f;
+                foreach (AudioClip c in player.HindiVoiceOverClips)
+                {
+                    if (c.name == "Click close to close the panel.")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("पैनल बंद करने के लिए \"क्लोज़\" पर क्लिक करें।", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+            waitVOStart();
+
+        }
+
+        IEnumerator playNavigateButtonCBVO()
+        {
+            waitVOStop();
+
+            Subtitles subtitles = UnityEngine.Object.FindFirstObjectByType<Subtitles>();
+            AudioClip audioClip = null;
+            float waitTime = 0f;
+            if (CommonScript.Languagesstr == "english")
+            {
+                foreach (AudioClip c in player.VoiceOverClips)
+                {
+                    if (c.name == "Line26_CBToFanWait_1a_Obj2_Storyboard")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("Use the navigation buttons to reach the living room to fix the bend blade.", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+            else if (CommonScript.Languagesstr == "Hindi")
+            {
+                audioClip = null;
+                waitTime = 0f;
+                foreach (AudioClip c in player.HindiVoiceOverClips)
+                {
+                    if (c.name == "Use the navigation buttons to reach the living room to fix the bend blade.")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("टेढ़ा ब्लेड ठीक करने के लिए नेविगेशन बटन से लिविंग रूम तक जाएं।", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+
+            waitVOStart();
+
+        }
+
+        public void waitVOStart()
+        {
+            waitVObool = true;
+            waitVOtimer = 0f;
+        }
+
+        public void waitVOStop()
+        {
+            waitVObool = false;
+            waitVOtimer = 0f;
+        }
+
+
+        public void navigate()
+        {
+            mono.StartCoroutine(navigateOnClick());
+        }
+
+        public IEnumerator navigateOnClick()
+        {
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetBool("Obj2_Level1_BentBladeFormativeUIDisable_CB_ON", true);
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Level1_BentBladeFormativeUIDisable_CB_ON")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Level1_BentBladeFormativeUIDisable_CB_ON", false);
+
+            GameObject.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include).enabled = true;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            simplePlayerController.AndroidArrowObj.SetActive(true);
+           Debug.Log("Android Controls On!");
+#endif
+
+        }
+
+        public void closeCBPanel()
+        {
+            closeCBButton.onClick.RemoveAllListeners();
+            mono.StartCoroutine(closeCBPanelOnClick());
+        }
+
+        public IEnumerator closeCBPanelOnClick()
+        {
+            waitVOStop();
+
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetBool("Obj2_Level1_BentBladeFormativeCloseCB_ON", true);
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Level1_BentBladeFormativeCloseCB_ON")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Level1_BentBladeFormativeCloseCB_ON", false);
+
+            waitVONumber = 4;
+            waitVOStart();
+
+            //GameObject.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include).enabled = true;
+
+        }
+
+        public void ShowCircuitBreaker()
+        {
+            GameObject.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include).enabled = false;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            simplePlayerController.AndroidArrowObj.SetActive(false);
+            Debug.Log("Android Controls Off!");
+#endif
+
+            mono.StartCoroutine(ShowCircuitBreakerAnimation());
+        }
+
+        IEnumerator ShowCircuitBreakerAnimation()
+        {
+            waitVOStop();
+
+            openButton.onClick.RemoveAllListeners();
+
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetBool("Obj2_Level1_BentBladeFormativeOpenCB", true);
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Level1_BentBladeFormativeOpenCB")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Level1_BentBladeFormativeOpenCB", false);
+
+            openButton.onClick.RemoveAllListeners();
+            openButton.onClick.AddListener(OpenCircuitBreaker);
+
+            waitVONumber = 2;
+            waitVOStart();
+
+        }
+
+        public void OpenCircuitBreaker()
+        {
+            mono.StartCoroutine(OpenCircuitBreakerAnimation());
+        }
+
+        IEnumerator OpenCircuitBreakerAnimation()
+        {
+
+            waitVOStop();
+
+           
+
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetBool("Obj2_Level1_BentBladeFormativeSelectCB_ON", true);
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Level1_BentBladeFormativeSelectCB_ON")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Level1_BentBladeFormativeSelectCB_ON", false);
+
+            waitVONumber = 3;
+            waitVOStart();
+
+        }
+
+        public void FlipCircuitBreaker()
+        {
+            mono.StartCoroutine(FlipCircuitBreakerAnimation());
+        }
+
+        IEnumerator FlipCircuitBreakerAnimation()
+        {
+            waitVOStop();
+
+            navigationButton.onClick.RemoveAllListeners();
+
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetBool("Obj2_Level1_BentBladeFormativeFlipCB_ON", true);
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Level1_BentBladeFormativeFlipCB_ON")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Level1_BentBladeFormativeFlipCB_ON", false);
+
+            closeCBButton.onClick.RemoveAllListeners();
+            closeCBButton.onClick.AddListener(closeCBPanel);
+
+            navigationButton.onClick.RemoveAllListeners();
+            navigationButton.onClick.AddListener(navigateCBExit);
+
+            waitVONumber = 5;
+            waitVOStart();
+
+        }
+
+
+        public void navigateCBExit()
+        {
+            navigationButton.onClick.RemoveAllListeners();
+            mono.StartCoroutine(navigateCBExitAnimation());
+        }
+
+        IEnumerator navigateCBExitAnimation()
+        {
+            Animator animator = FindFirstGameObject("Part_1").gameObject.GetComponent<Animator>();
+
+            float waitAnimationTime = 0f;
+
+            animator.SetBool("Obj2_Level1_BentBladeFormative_CBExit_CB_ON", true);
+            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "Obj2_Level1_BentBladeFormative_CBExit_CB_ON")
+                {
+                    waitAnimationTime = clip.length;
+                }
+            }
+            yield return new WaitForSeconds(waitAnimationTime);
+            animator.SetBool("Obj2_Level1_BentBladeFormative_CBExit_CB_ON", false);
+
+            GameObject.FindFirstObjectByType<SimplePlayerController>(FindObjectsInactive.Include).enabled = true;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            simplePlayerController.AndroidArrowObj.SetActive(true);
+           Debug.Log("Android Controls On!");
+#endif
+
+            Exit();
+
+        }
+
+
+        public void playNavigateWaitVO()
+        {
+            mono.StartCoroutine(navigateWaitVO());
+        }
+
+        IEnumerator navigateWaitVO()
+        {
+            waitVObool = false;
+            waitVOtimer = 0f;
+
+            Subtitles subtitles = UnityEngine.Object.FindFirstObjectByType<Subtitles>();
+            AudioClip audioClip = null;
+            float waitTime = 0f;
+            if (CommonScript.Languagesstr == "english")
+            {
+                foreach (AudioClip c in player.VoiceOverClips)
+                {
+                    if (c.name == "Line26_GoingToCBOnWait_1a_Obj2_Storyboard")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("Connect the power supply first by using the navigation button to reach the circuit breaker.", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+            else if (CommonScript.Languagesstr == "Hindi")
+            {
+                audioClip = null;
+                waitTime = 0f;
+                foreach (AudioClip c in player.HindiVoiceOverClips)
+                {
+                    if (c.name == "Connect the power supply first by using the navigation button to reach the circuit breaker.")
+                    {
+                        audioClip = c;
+                    }
+                }
+                waitTime = audioLibrary_S3.playS3AudioClips(audioClip);
+                subtitles.showSubtitle("पहले नेविगेशन बटन से सर्किट ब्रेकर तक पहुँचकर पावर सप्लाई जोड़ें।", waitTime);
+                yield return new WaitForSeconds(waitTime);
+            }
+
+            waitVObool = true;
+
+        }
+
+
+
+        public void Exit()
+        {
+            // code that runs when we exit the state
+            Debug.Log("Exiting Obj2_Level1_BladeBendFormativeCircuitPanelON_Question");
+         
+        }
+
+        private GameObject FindFirstGameObject(string name)
+        {
+            Transform[] transforms = GameObject.FindObjectsOfType<Transform>(true);
+
+            foreach (Transform t in transforms)
+            {
+                if (t.name == name)
+                {
+                    return t.gameObject;
+                }
+            }
+
+            return null;
+        }
+    }
+}
